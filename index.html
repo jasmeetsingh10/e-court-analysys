@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCourts Case Scraper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto mt-10 p-6 bg-white rounded-lg shadow-xl max-w-2xl">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">eCourts Case Search</h1>
+
+        <form action="/search" method="POST" class="space-y-4">
+            <div>
+                <label for="case_type" class="block text-sm font-medium text-gray-700">Case Type</label>
+                <select name="case_type" id="case_type" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                    <option>W.P.(C) - Writ Petition (Civil)</option>
+                    <option>LPA - Letters Patent Appeal</option>
+                    <option>CS(OS) - Civil Suit (Original Side)</option>
+                    <option>BAIL APPLN. - Bail Application</option>
+                    <option>CRL.A. - Criminal Appeal</option>
+                </select>
+            </div>
+            <div>
+                <label for="case_number" class="block text-sm font-medium text-gray-700">Case Number</label>
+                <input type="number" name="case_number" id="case_number" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm">
+            </div>
+            <div>
+                <label for="case_year" class="block text-sm font-medium text-gray-700">Filing Year</label>
+                <input type="number" name="case_year" id="case_year" required class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm">
+            </div>
+            <div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Search Case
+                </button>
+            </div>
+        </form>
+
+        {% if error %}
+        <div id="results" class="mt-8 p-4 bg-red-100 border border-red-400 text-red-700 rounded-md">
+            <h2 class="text-xl font-bold mb-2">Error</h2>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if data %}
+        <div id="results" class="mt-8 p-4 bg-gray-50 rounded-md border">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800">Case Details</h2>
+            <div class="space-y-3">
+                <p><strong>Parties:</strong> <span class="text-gray-600">{{ data.parties }}</span></p>
+                <p><strong>Filing Date:</strong> <span class="text-gray-600">{{ data.filing_date }}</span></p>
+                <p><strong>Next Hearing Date:</strong> <span class="text-gray-600">{{ data.next_hearing_date }}</span></p>
+                <p><strong>Latest Order PDF:</strong>
+                    {% if data.latest_order_pdf != "Not Found" %}
+                        <a href="{{ data.latest_order_pdf }}" target="_blank" class="text-indigo-600 hover:underline">Download PDF</a>
+                    {% else %}
+                        <span class="text-gray-600">Not Found</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
